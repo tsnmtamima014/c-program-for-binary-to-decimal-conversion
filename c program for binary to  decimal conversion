@@ -1,0 +1,25 @@
+#include <stdio.h>
+#include <math.h> 
+long long binary_to_decimal(long long binary_num) {
+    long long decimal_num = 0;
+    int power = 0; 
+    int last_digit;
+  while (binary_num != 0) {
+        last_digit = binary_num % 10;
+        if (last_digit == 1) {
+            decimal_num += pow(2, power);
+        }
+        binary_num /= 10;
+        power++;
+    }
+  return decimal_num;
+}
+int main() {
+    long long binary_input;
+    long long decimal_output;
+ printf("( 1101, 10101): ");
+    scanf("%lld", &binary_input)
+    decimal_output = binary_to_decimal(binary_input);
+  printf("%lld%lld\n", binary_input, decimal_output);
+ return 0;
+}
